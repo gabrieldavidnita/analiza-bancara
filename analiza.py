@@ -69,16 +69,28 @@ def total_pe(tranzactii: list, cheie: str) -> dict:
 
 
 def clienti_dupa_id(clienti: list) -> dict:
-    pass
+    index = {}
+    for client in clienti:
+        index[client["client_id"]] = client
+    return index
 
 
 def tranzactii_cu_client(tranzactii: list, clienti: list) -> list:
-    pass
+    index = clienti_dupa_id(clienti)
+    legate = []
+    for tranzactie in tranzactii:
+        id = tranzactie["client_id"]
+        if id in index:
+            rand = tranzactie.copy()
+            rand["nume"] = index[id]["nume"]
+            rand["oras"] = index[id]["oras"]
+            legate.append(rand)
+    return legate
 
 
 def total_pe_oras(tranzactii: list, clienti: list) -> dict:
-    pass
-
+    legate = tranzactii_cu_client(tranzactii, clienti)
+    return total_pe(legate, "oras")
 
 def clienti_fara_tranzactii(tranzactii: list, clienti: list) -> list:
     pass

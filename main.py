@@ -3,7 +3,10 @@ from analiza import(
     citeste_clienti,
     total,
     medie,
-    total_pe
+    total_pe,
+    clienti_dupa_id,
+    tranzactii_cu_client,
+    total_pe_oras,
 )
 
 
@@ -37,6 +40,37 @@ def main():
     print(total_pe(tranzactii, 'client_id')[999] )
     print(len(total_pe(tranzactii, 'client_id')))
     print(total_pe([], 'tip') )
+    print("-------------------")
+    index = clienti_dupa_id(clienti)
+    print(len(index))
+    print(index[104]['nume'])
+    print(index[105]['sold'])
+    print(index[110]['oras'])
+    print(101 in index)
+    print(999 in index)
+    print(clienti_dupa_id([]))
+    print("-------------------")
+    legate = tranzactii_cu_client(tranzactii, clienti)
+    print(len(legate))
+    print(legate[0]['nume'])
+    print(legate[0]['oras'])
+    print(len(legate[0]))
+    print(legate[23]['id'])
+    print(legate[23]['oras'])
+    print(legate[-1]['nume'])
+    print('nume' in tranzactii[0])
+    print(len(tranzactii[0]))
+    print(len(tranzactii))
+    print(tranzactii_cu_client(tranzactii, []))
+    print("-------------------")
+    pe_oras = total_pe_oras(tranzactii, clienti)
+    print(pe_oras['Alba Iulia'])
+    print(pe_oras['Cluj'])
+    print(pe_oras['Sibiu'])
+    print(pe_oras['Brasov'])
+    print(len(pe_oras))
+    print(total(tranzactii_cu_client(tranzactii, clienti)))
+    print(total_pe_oras([], clienti))
     
 
    
