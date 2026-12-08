@@ -93,7 +93,15 @@ def total_pe_oras(tranzactii: list, clienti: list) -> dict:
     return total_pe(legate, "oras")
 
 def clienti_fara_tranzactii(tranzactii: list, clienti: list) -> list:
-    pass
+  
+        totaluri=total_pe(tranzactii,"client_id")
+        nume=[]
+        for client in clienti:
+            if client["client_id"] not in totaluri:
+                nume.append(client["nume"])
+        return nume
+
+
 
 
 def segment(client: dict) -> str:

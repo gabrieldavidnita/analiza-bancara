@@ -7,6 +7,7 @@ from analiza import(
     clienti_dupa_id,
     tranzactii_cu_client,
     total_pe_oras,
+    clienti_fara_tranzactii
 )
 
 
@@ -71,6 +72,12 @@ def main():
     print(len(pe_oras))
     print(total(tranzactii_cu_client(tranzactii, clienti)))
     print(total_pe_oras([], clienti))
+    print("--------------------------")
+    print(clienti_fara_tranzactii(tranzactii, clienti) )
+    print(len(clienti_fara_tranzactii(tranzactii[:2], clienti)))
+    print(len(clienti_fara_tranzactii([], clienti)) )
+    print(len(clienti_fara_tranzactii([tranzactii[23]], clienti)))
+    print(clienti_fara_tranzactii(tranzactii, []))
     
 
    
