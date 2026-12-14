@@ -103,18 +103,38 @@ def clienti_fara_tranzactii(tranzactii: list, clienti: list) -> list:
 
 
 
-
+#segment  primește un client (dicționar) și întoarce  "Premium"  dacă  sold >= 40000 ,  "Gold"  dacă  sold >= 15000 ,
+##client nu intră.
 def segment(client: dict) -> str:
-    pass
+   
+    if client["sold"]>=40000:
+        return "Premium"
+    if client["sold"]>=15000:
+        return "Gold"
+    return "Standard"
+
 
 
 def total_pe_segment(tranzactii: list, clienti: list) -> dict:
-    pass
+    index=clienti_dupa_id(clienti)
+    totaluri=[]
+    for tranzactie in tranzactii:
+       if tranzactie["client_id"] in index:
+           rand=tranzactie.copy()
+           rand["segement"]=segment(index[tranzactie["client_id"]])
+           totaluri.append(rand)
+    return total_pe(totaluri,"segement")
 
 
 def tranzactii_orfane(tranzactii: list, clienti: list) -> list:
-    pass
-
+   index=clienti_dupa_id(clienti)
+   orfane=[]
+ 
+   for tranzactie in tranzactii:
+       if tranzactie["client_id"] not in index:
+           orfane.append(tranzactie)
+   return orfane
+       
 
 def raport(tranzactii: list, clienti: list, fisier_iesire: str) -> None:
     pass

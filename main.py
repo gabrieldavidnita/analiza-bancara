@@ -7,7 +7,10 @@ from analiza import(
     clienti_dupa_id,
     tranzactii_cu_client,
     total_pe_oras,
-    clienti_fara_tranzactii
+    clienti_fara_tranzactii,
+    segment,
+    total_pe_segment,
+    tranzactii_orfane
 )
 
 
@@ -78,8 +81,30 @@ def main():
     print(len(clienti_fara_tranzactii([], clienti)) )
     print(len(clienti_fara_tranzactii([tranzactii[23]], clienti)))
     print(clienti_fara_tranzactii(tranzactii, []))
-    
-
+    print("--------------------------------")
+    print(segment({'sold': 40000}) )
+    print(segment({'sold': 39999}) )
+    print(segment({'sold': 15000}))
+    print(segment({'sold': 14999}) )
+    print(segment(clienti[4]) )
+    print("--------------------")
+    pe_segment=total_pe_segment(tranzactii,clienti)
+    print(pe_segment['Premium'] )
+    print(pe_segment['Gold'] )
+    print(pe_segment['Standard'])
+    print(len(pe_segment) )
+    print(total_pe_segment([], clienti) )
+    print(len(tranzactii[0]))
+    print('segment' in tranzactii[0])
+    print("--------------------------")
+    orfane = tranzactii_orfane(tranzactii, clienti)
+    print(len(orfane) )
+    print(orfane[0]['id'] )
+    print(orfane[0]['client_id'] )
+    print(orfane[0]['suma'])
+    print(tranzactii_orfane([], clienti) )
+    print(len(tranzactii_orfane(tranzactii, [])) )
+    print(len(legate) + len(orfane) )
    
 
      
